@@ -1,126 +1,161 @@
-# AI Resume Analyzer - GFG x Accenture Hackathon Project
+🎤 AI Interview Ranker & Resume Analyzer
+AI-Powered Recruitment & Interview Simulation System
+AI Interview Ranker is a Streamlit-based intelligent recruitment assistant that analyzes resumes, matches them with job descriptions, conducts an AI-driven interview, tracks candidate performance using time and confidence metrics, and generates a final interview report.
+This project was developed as part of a hackathon / academic evaluation to demonstrate practical use of AI, NLP, databases, and real-time UI logic in recruitment automation.
 
-An intelligent resume analysis and interview scheduling system developed for the GFG x Accenture Hackathon. This project aims to revolutionize the recruitment process by leveraging AI to streamline candidate screening and interview management.
+🏆 Project Overview
+	• Project Type: AI / Data Science Application
+	• Domain: Recruitment Automation
+	• Core Idea:
+Automate resume screening and simulate a real interview experience using AI.
 
-## 🏆 Hackathon Details
-- **Event**: GFG x Accenture Hackathon
-- **Track**: AI/ML
-- **Problem Statement**: Streamlining Recruitment Process
-- **Team**: [Your Team Name]
-- **Submission Date**: 06-04-2025
+🚀 What This Project Does (Simple Words)
+	1. User uploads a resume (PDF)
+	2. User enters a job description
+	3. System:
+		○ Extracts resume text
+		○ Matches resume with job description
+		○ Generates a match score
+	4. User starts an AI interview
+	5. AI:
+		○ Asks 8 interview questions
+		○ Tracks time spent per question
+		○ Evaluates answer length → confidence
+	6. At the end:
+		○ Shows total interview time
+		○ Shows time vs question graph
+		○ Generates final interview report
 
-## 🚀 Features
+✨ Features Implemented (Exactly What You Built)
+📄 Resume Analysis
+	• Resume uploaded in PDF format
+	• Text extracted using PyPDF2
+	• Candidate resume content stored in session
 
-- **Resume Analysis**: Automatically extracts candidate information from resumes
-- **Job Description Matching**: Analyzes resumes against job descriptions
-- **Smart Shortlisting**: AI-powered candidate shortlisting based on multiple criteria
-- **Interview Scheduling**: Automated interview slot generation and scheduling
-- **Database Integration**: SQLite database for storing candidate and interview information
-- **User-Friendly Interface**: Streamlit-based web interface with search and filtering
-- **Export Capabilities**: Download candidate lists and analysis results
-- **Interview Management**: Track and manage interviews with feedback system
+📝 Job Description Matching
+	• Resume compared with job description
+	• AI generates:
+		○ Skills match
+		○ Experience relevance
+		○ Summary explanation
+	• Final match score (%) displayed
 
-## 🛠️ Tech Stack
+🤖 AI Interview System
+	• Automatically generates 8 interview questions
+	• Question types:
+		○ HR
+		○ Technical
+		○ SQL
+		○ Python
+	• Questions are generated using LLM (Ollama / HuggingFace)
 
-- **Frontend**: Streamlit
-- **Backend**: Python
-- **Database**: SQLite
-- **AI/ML**: OpenAI API
-- **PDF Processing**: PyPDF2
-- **Data Handling**: Pandas, NumPy
+⏱️ Real Interview Timer
+	• Timer starts per question
+	• Shows:
+		○ Time spent on current question
+		○ Suggested time (120 seconds)
+	• Tracks:
+		○ Time taken for each question
+		○ Total interview time
 
-## 📋 Installation
+📊 Confidence Evaluation Logic
+Confidence is calculated without ML (rule-based, stable):
+Answer Length	Confidence
+< 30 words	Low
+30–120 words	Medium
+> 120 words	High
 
-1. Clone the repository:
-```bash
-git clone https://github.com/yourusername/ai-resume-analyzer.git
-cd ai-resume-analyzer
-```
+📈 Analytics & Visualization
+	• Matplotlib graph:
+		○ X-axis → Question number
+		○ Y-axis → Time spent (seconds)
+	• Helps analyze interview behavior
 
-2. Create a virtual environment and activate it:
-```bash
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-```
+📄 Interview Report Generation
+	• Final report includes:
+		○ Question number
+		○ Time spent
+		○ Confidence level
+		○ Candidate answer
+	• Downloadable as .txt file
 
-3. Install dependencies:
-```bash
-pip install -r requirements.txt
-```
+📷 Live Interview Camera (Optional)
+	• Uses Streamlit camera input
+	• Adds realism to interview simulation
+	• Can be turned ON / OFF
 
-4. Set up your environment variables:
-```bash
-cp .env.example .env
-# Edit .env with your API keys and configuration
-```
+🗄️ Database Integration
+	• Uses SQLite
+	• Stores:
+		○ Resume matching data
+		○ Interview records
+	• Database handled via database.py
 
-## 💻 Usage
+🛠️ Tech Stack (Actual)
+Layer	Technology
+UI	Streamlit
+Backend	Python
+AI / NLP	Ollama LLM, HuggingFace / OpenAI
+Database	SQLite
+PDF Parsing	PyPDF2
+Visualization	Matplotlib
+Environment	python-dotenv
 
-1. Start the application:
-```bash
-streamlit run main.py
-```
-
-2. Upload resumes and job descriptions through the web interface
-3. View analysis results and shortlisted candidates
-4. Schedule interviews and manage the recruitment process
-
-## 📊 Project Structure
-
-```
-ai-resume-analyzer/
+📂 Project Structure (Explained for Viva)
+AI-RESUME-ANALYZER/
+│
 ├── agents/
-│   ├── resume_extractor.py
-│   ├── jd_summarizer.py
-│   ├── matcher.py
-│   ├── shortlister.py
-│   └── interview_scheduler.py
-├── db/
-│   └── database.py
+│   ├── resume_extractor.py   → Extracts text from PDF resume
+│   ├── matcher.py            → Resume vs JD matching logic
+│   ├── shortlister.py        → Final score calculation
+│   ├── interview_scheduler.py→ Interview flow & questions
+│
 ├── models/
-│   └── llm_client.py
-├── main.py
-├── requirements.txt
-└── README.md
-```
+│   └── llm_client.py         → Connects to LLM (Ollama / HF)
+│
+├── db/
+│   └── database.py           → SQLite database operations
+│
+├── utils/
+│   └── pdf_utils.py          → PDF helper functions
+│
+├── main.py                   → Complete Streamlit app logic
+├── requirements.txt          → Project dependencies
+├── resume_analyzer.db        → SQLite DB
+└── README.md                 → Project documentation
 
-## 🗄️ Database Schema
 
-The application uses SQLite with the following tables:
-- `candidates`: Stores candidate information
-- `job_descriptions`: Stores job descriptions
-- `matches`: Stores matching results
-- `interviews`: Manages interview scheduling and feedback
+⚙️ Installation & Run
+pip install -r requirements.txt
+streamlit run main.py
 
-## 🎯 Key Innovations
+🧠 Why This Project Is Important
+	• Shows real-world use of AI
+	• Combines:
+		○ NLP
+		○ UI state management
+		○ Timers
+		○ Analytics
+	• Demonstrates end-to-end system thinking
+	• Interview simulation is very close to real hiring process
 
-1. **Automated Candidate Information Extraction**: Eliminates manual data entry
-2. **Intelligent Matching Algorithm**: Goes beyond keyword matching to understand context
-3. **Smart Interview Scheduling**: Automatically generates optimal interview slots
-4. **Comprehensive Feedback System**: Tracks interview outcomes and candidate progress
-5. **User-Friendly Dashboard**: Provides clear insights and easy navigation
+👥 Team Contribution
+	• Gunjan Sanjay Mutkure
+		○ Complete project design
+		○ Full backend & frontend development
+		○ AI logic, timer logic, confidence logic
+		○ Database & report generation
+	Other team members contributed in:
+		○ Review
+		○ Testing
+		○ External presentation support
 
-## 🤝 Team Members
+🔮 Future Enhancements
+	• AI-based answer quality scoring
+	• Star-based ranking system
+	• PDF interview report
+	• Facial expression analysis
+	• Admin dashboard for recruiters
 
-- Vino K - Team Leader
-- Kavinkumar R - Team Member
-
-## 📝 Future Enhancements
-
-1. Integration with popular ATS systems
-2. Advanced analytics dashboard
-3. Multi-language support
-4. Automated interview question generation
-5. Candidate ranking system
-
-## 📄 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## 🙏 Acknowledgments
-
-- GeeksforGeeks and Accenture for organizing this hackathon
-- Streamlit for the web interface
-- SQLite for database management
-- OpenAI for AI capabilities
-- All open-source contributors whose work made this project possible
+📌 Conclusion
+This project successfully demonstrates how AI can automate recruitment tasks, reduce manual effort, and provide structured interview insights using modern Python tools.
