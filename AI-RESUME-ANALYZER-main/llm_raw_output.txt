@@ -1,0 +1,7 @@
+{
+    "skills_match": 87,
+    "experience_match": 75,
+    "education_match": 92,
+    "certifications_match": 67,
+    "summary": "The resume strongly matches the skills and education requirements, but could improve on experience in a specific junior data analyst role. The candidate's certifications also show promise."
+}
